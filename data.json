@@ -4,7 +4,8 @@
   "max": 20,
   "motd": "",
   "host": "nul.g4f.gg",
-  "version": "Paper 1.21.8",
+  "version": "Paper 1.21.11",
+  "protocol": 767,
   "day": 1,
-  "checked": "2026-12-13T22:03:51"
+  "checked": "2026-12-13T23:14:18"
 }

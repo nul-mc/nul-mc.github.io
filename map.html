@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта мира — НУЛЬ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html,body{margin:0;height:100%;background:#0b0c0e;color:#e8e6e1;
+            font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  #map{position:absolute;inset:0;background:#0b0c0e}
+  .bar{position:absolute;z-index:1000;top:14px;left:14px;right:14px;display:flex;
+       gap:14px;align-items:center;flex-wrap:wrap;pointer-events:none}
+  .bar a,.bar span{pointer-events:auto;background:#101215cc;border:1px solid #262a2e;
+       padding:6px 12px;color:#c8ff00;text-decoration:none}
+  .bar span{color:#8a877f}
+  .leaflet-container{background:#0b0c0e}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="./">← НУЛЬ</a>
+  <span id="coords">наведи курсор на карту</span>
+  <span>сервер: nul.g4f.gg:25954</span>
+</div>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+fetch('map.json').then(r => r.json()).then(m => {
+  const map = L.map('map', {crs: L.CRS.Simple, minZoom: -2, maxZoom: 2,
+                            zoomSnap: 0.25, attributionControl: false});
+  const bounds = [[0, 0], [m.h, m.w]];
+  L.imageOverlay(m.image, bounds).addTo(map);
+  map.fitBounds(bounds);
+
+  // мировые координаты -> координаты картинки
+  const toLatLng = (x, z) => [z - m.minz, x - m.minx];
+  const marks = [
+    ['спавн', -640, -671, '#c8ff00'],
+    ['деревня', -704, -768, '#7a8cff'],
+  ];
+  for (const [name, x, z, color] of marks) {
+    L.circleMarker(toLatLng(x, z), {radius: 7, color, weight: 2, fillOpacity: 0.9})
+      .addTo(map).bindTooltip(name, {permanent: false});
+  }
+
+  map.on('mousemove', e => {
+    const x = Math.round(e.latlng.lng + m.minx);
+    const z = Math.round(e.latlng.lat + m.minz);
+    document.getElementById('coords').textContent = `x ${x}  z ${z}`;
+  });
+}).catch(() => {
+  document.getElementById('map').innerHTML =
+    '<p style="padding:30px;color:#8a877f">карта ещё не собрана</p>';
+});
+</script>
+</body>
+</html>

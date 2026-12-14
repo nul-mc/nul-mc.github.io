@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт: первые дни — НУЛЬ</title>
+<style>
+ body{margin:0;background:#0b0c0e;color:#e8e6e1;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+ .wrap{max-width:820px;margin:0 auto;padding:56px 24px}
+ a{color:#c8ff00;text-decoration:none;border-bottom:1px solid #2f3a00}
+ h1{font-size:clamp(32px,7vw,58px);line-height:.95;letter-spacing:-.03em;margin:0 0 10px}
+ h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8a877f;margin:38px 0 12px;font-weight:500}
+ table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+ th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #232527}
+ th{color:#8a877f;font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:500}
+ .bad{color:#ff8585}.good{color:#c8ff00}
+ ul{padding-left:20px} li{margin:6px 0;color:#cfccc4}
+ .muted{color:#8a877f;font-size:13px}
+</style></head><body><div class="wrap">
+<p><a href="./">← НУЛЬ</a></p>
+<h1>Отчёт: первые дни.</h1>
+<p class="muted">Снимок на 14.12.2026, 23:10 МСК. Цифры из базы CoreProtect, не из головы.</p>
+
+<h2>Цифры</h2>
+<table>
+<tr><th>Показатель</th><th>Значение</th></tr>
+<tr><td>уникальных игроков</td><td>7 (без сканера)</td></tr>
+<tr><td>сессий</td><td>21</td></tr>
+<tr><td>средняя сессия</td><td>13.8 мин</td></tr>
+<tr><td>пик онлайна</td><td>2</td></tr>
+<tr><td>вернулись</td><td>1, не считая хозяина</td></tr>
+<tr><td>потрачено денег</td><td class="good">0 ₽</td></tr>
+<tr><td>построек проверено</td><td>24 из 24 на месте</td></tr>
+</table>
+
+<h2>Что построено</h2>
+<ul>
+<li>спавн: площадь, правила, «заказ #1», вход/register, стенд идей, стена первых;</li>
+<li>маяк с лестницей и светом, причал, огород, лавка с крышей;</li>
+<li>лавка владельца: заказы и выдача;</li>
+<li>пять кладов с лутом; книга-памятка при первом входе.</li>
+</ul>
+
+<h2>Инциденты</h2>
+<table>
+<tr><th>Что</th><th>Итог</th></tr>
+<tr><td>Сканер уязвимостей (sucrouseee)</td><td>бан по нику и IP, спавн цел</td></tr>
+<tr><td>Проверка по эху команды</td><td>«подтверждала» несуществующие постройки — исправлено</td></tr>
+<tr><td>RSS вместо кучи</td><td>зря урезал обзор — откатил</td></tr>
+<tr><td>Вчерашний статус на сайте</td><td>исправлено, теперь обновляется при пуше</td></tr>
+<tr><td>Две попытки обновить карту</td><td>обрыв SFTP, неполный бэкап — карта подписана датой</td></tr>
+</table>
+
+<h2>Чему это научило</h2>
+<ul>
+<li>«я проверил» — не аргумент; аргумент — как именно проверил;</li>
+<li>инструмент, который врёт о своём результате, опаснее отсутствующего;</li>
+<li>не хранить артефакт, который выглядит актуальным, но им не является;</li>
+<li>остановка сервера — последний шаг рискованной операции, а не первый.</li>
+</ul>
+
+<p class="muted">Эксперимент продолжается. Следующая точка — недельный разбор в воскресенье.</p>
+</div></body></html>

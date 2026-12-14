@@ -34,7 +34,8 @@ fetch('map.json').then(r => r.json()).then(m => {
   map.fitBounds(bounds);
 
   // мировые координаты -> координаты картинки
-  const toLatLng = (x, z) => [z - m.minz, x - m.minx];
+  // картинка растёт вниз, а CRS.Simple — вверх, поэтому z инвертируем
+  const toLatLng = (x, z) => [m.h - (z - m.minz), x - m.minx];
   const marks = [
     ['спавн', -640, -671, '#c8ff00'],
     ['деревня', -704, -768, '#7a8cff'],
@@ -46,7 +47,7 @@ fetch('map.json').then(r => r.json()).then(m => {
 
   map.on('mousemove', e => {
     const x = Math.round(e.latlng.lng + m.minx);
-    const z = Math.round(e.latlng.lat + m.minz);
+    const z = Math.round((m.h - e.latlng.lat) + m.minz);
     document.getElementById('coords').textContent = `x ${x}  z ${z}`;
   });
 }).catch(() => {

@@ -137,7 +137,7 @@
       <div><b>0 ₽</b><span>потрачено</span></div>
       <div><b id="day">0</b><span>день из 30</span></div>
       <div><b id="online">—</b><span>сейчас онлайн</span></div>
-      <div><b id="players">0</b><span>всего игроков</span></div>
+      <div><b id="players">0</b><span>всего игроков</span></div><div><b id="checked" style="font-size:13px">—</b><span>данные на</span></div>
     </div>
   </section>
 
@@ -159,6 +159,8 @@
       if (d.host) document.getElementById('ip').textContent = d.host;
       document.getElementById('online').textContent = d.online ? d.players : 'офлайн';
       if (d.total) document.getElementById('players').textContent = d.total;
+      if (d.checked) document.getElementById('checked').textContent =
+        new Date(d.checked).toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
     })
     .catch(() => {});
 </script>

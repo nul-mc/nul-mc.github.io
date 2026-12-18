@@ -1,11 +1,9 @@
 {
-  "online": true,
+  "online": false,
   "players": 0,
-  "max": 20,
+  "max": 0,
   "motd": "",
   "host": "nul.g4f.gg",
-  "version": "Paper 1.21.11",
-  "protocol": 767,
   "day": 6,
-  "checked": "2026-12-18T18:15:16"
+  "checked": "2026-12-18T21:21:20"
 }
